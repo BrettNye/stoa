@@ -6,15 +6,15 @@ default_model_hint: standard
 
 ```mermaid
 flowchart TD
-    task-lock-path["task-lock-path: canonical lock-path form<br/>files: src/core/lock-path.ts +1 more"]
-    task-four-section["task-four-section: four-section format module<br/>files: src/core/four-section.ts +1 more"]
-    task-pangolin-bundle["task-pangolin-bundle: bundle + blob reader<br/>files: src/core/pangolin-bundle.ts +1 more"]
-    task-tasks-body-field["task-tasks-body-field: CreateTaskInput.body<br/>files: src/core/tasks.ts +1 more"]
-    task-follow-up-plan["task-follow-up-plan: build follow-up plan.json<br/>files: src/core/follow-up-plan.ts +1 more"]
-    task-cli-import["task-cli-import: task-import command<br/>files: src/cli/commands/task-import.ts"]
-    task-cli-materialize["task-cli-materialize: task-materialize command<br/>files: src/cli/commands/task-materialize.ts"]
-    task-cli-close["task-cli-close: task-close command<br/>files: src/cli/commands/task-close.ts"]
-    task-cli-register["task-cli-register: register three commands<br/>files: src/cli/index.ts"]
+    task-lock-path["task-lock-path: canonical lock-path form<br/>files: src/core/lock-path.ts +1 more"]:::done
+    task-four-section["task-four-section: four-section format module<br/>files: src/core/four-section.ts +1 more"]:::done
+    task-pangolin-bundle["task-pangolin-bundle: bundle + blob reader<br/>files: src/core/pangolin-bundle.ts +1 more"]:::done
+    task-tasks-body-field["task-tasks-body-field: CreateTaskInput.body<br/>files: src/core/tasks.ts +1 more"]:::done
+    task-follow-up-plan["task-follow-up-plan: build follow-up plan.json<br/>files: src/core/follow-up-plan.ts +1 more"]:::done
+    task-cli-import["task-cli-import: task-import command<br/>files: src/cli/commands/task-import.ts"]:::done
+    task-cli-materialize["task-cli-materialize: task-materialize command<br/>files: src/cli/commands/task-materialize.ts"]:::done
+    task-cli-close["task-cli-close: task-close command<br/>files: src/cli/commands/task-close.ts"]:::done
+    task-cli-register["task-cli-register: register three commands<br/>files: src/cli/index.ts"]:::done
 
     task-lock-path --> task-follow-up-plan
     task-four-section --> task-follow-up-plan
@@ -74,7 +74,7 @@ depends_on: []
 files:
   - src/core/lock-path.ts
   - src/core/lock-path.test.ts
-status: pending
+status: done
 ```
 
 Pure string module owning the single definition of a canonical resource-lock
@@ -171,7 +171,7 @@ depends_on: []
 files:
   - src/core/four-section.ts
   - src/core/four-section.test.ts
-status: pending
+status: done
 ```
 
 Owns the one definition of the four-section task format — rendering a concern
@@ -298,7 +298,7 @@ depends_on: []
 files:
   - src/core/pangolin-bundle.ts
   - src/core/pangolin-bundle.test.ts
-status: pending
+status: done
 ```
 
 The only module in stoa that knows pangolin's on-disk shapes: the audit-bundle
@@ -413,7 +413,7 @@ depends_on: []
 files:
   - src/core/tasks.ts
   - src/core/tasks.test.ts
-status: pending
+status: done
 review_mode: merged
 model_hint: cheap
 ```
@@ -486,7 +486,7 @@ depends_on: [task-lock-path, task-four-section]
 files:
   - src/core/follow-up-plan.ts
   - src/core/follow-up-plan.test.ts
-status: pending
+status: done
 ```
 
 Pure builder turning one ready stoa task into the two-item impl+verify plan.json
@@ -634,7 +634,7 @@ id: task-cli-import
 depends_on: [task-lock-path, task-four-section, task-pangolin-bundle, task-tasks-body-field]
 files:
   - src/cli/commands/task-import.ts
-status: pending
+status: done
 ```
 
 Thin CLI wrapper harvesting implementer concerns out of a pangolin audit bundle
@@ -750,7 +750,7 @@ id: task-cli-materialize
 depends_on: [task-follow-up-plan]
 files:
   - src/cli/commands/task-materialize.ts
-status: pending
+status: done
 ```
 
 Thin CLI wrapper emitting one follow-up plan.json per ready pending task. One
@@ -842,7 +842,7 @@ id: task-cli-close
 depends_on: [task-pangolin-bundle]
 files:
   - src/cli/commands/task-close.ts
-status: pending
+status: done
 ```
 
 Thin CLI wrapper writing a follow-up run's outcome back onto its stoa task. This
@@ -954,7 +954,7 @@ id: task-cli-register
 depends_on: [task-cli-import, task-cli-materialize, task-cli-close]
 files:
   - src/cli/index.ts
-status: pending
+status: done
 is_wiring_task: true
 review_mode: merged
 model_hint: cheap
